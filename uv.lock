@@ -22,6 +22,16 @@ members = [
 name = "agent"
 version = "0.1.0"
 source = { editable = "services/agent" }
+dependencies = [
+    { name = "claimlens-common" },
+    { name = "claimlens-providers" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "claimlens-common", editable = "libs/claimlens_common" },
+    { name = "claimlens-providers", editable = "libs/claimlens_providers" },
+]
 
 [[package]]
 name = "ast-serialize"
@@ -133,6 +143,16 @@ source = { editable = "libs/claimlens_providers" }
 name = "claims-api"
 version = "0.1.0"
 source = { editable = "services/claims_api" }
+dependencies = [
+    { name = "claimlens-common" },
+    { name = "claimlens-providers" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "claimlens-common", editable = "libs/claimlens_common" },
+    { name = "claimlens-providers", editable = "libs/claimlens_providers" },
+]
 
 [[package]]
 name = "colorama"
@@ -174,6 +194,16 @@ wheels = [
 name = "ingestion"
 version = "0.1.0"
 source = { editable = "services/ingestion" }
+dependencies = [
+    { name = "claimlens-common" },
+    { name = "claimlens-providers" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "claimlens-common", editable = "libs/claimlens_common" },
+    { name = "claimlens-providers", editable = "libs/claimlens_providers" },
+]
 
 [[package]]
 name = "iniconfig"
