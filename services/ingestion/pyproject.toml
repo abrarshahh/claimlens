@@ -1,0 +1,10 @@
+[project]
+name = "ingestion"
+version = "0.1.0"
+description = "ClaimLens ingestion service: OCR, speech-to-text, PII redaction, chunking, embedding"
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"

@@ -1,20 +1,13 @@
 [project]
 name = "claimlens"
 version = "0.1.0"
-description = "Add your description here"
+description = "Multi-tenant AI insurance claims triage and intelligence platform"
 readme = "README.md"
 authors = [
-    { name = "Abrar Shah", email = "abrarshah478@gmail.com" }
+    { name = "Abrar Shah", email = "abrarshah478@gmail.com" },
 ]
 requires-python = ">=3.12"
 dependencies = []
-
-[project.scripts]
-claimlens = "claimlens:main"
-
-[build-system]
-requires = ["uv_build>=0.13.10,<0.14.0"]
-build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
@@ -22,4 +15,32 @@ dev = [
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
+]
+
+[tool.uv.workspace]
+members = [
+    "services/*",
+    "libs/*",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = [
+    "services/claims_api/tests",
+    "services/ingestion/tests",
+    "services/agent/tests",
+    "services/ml_scoring/tests",
+    "services/metering/tests",
 ]

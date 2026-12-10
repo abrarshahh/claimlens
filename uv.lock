@@ -6,6 +6,23 @@ resolution-markers = [
     "python_full_version < '3.15'",
 ]
 
+[manifest]
+members = [
+    "agent",
+    "claimlens",
+    "claimlens-common",
+    "claimlens-providers",
+    "claims-api",
+    "ingestion",
+    "metering",
+    "ml-scoring",
+]
+
+[[package]]
+name = "agent"
+version = "0.1.0"
+source = { editable = "services/agent" }
+
 [[package]]
 name = "ast-serialize"
 version = "0.13.1"
@@ -82,7 +99,7 @@ wheels = [
 [[package]]
 name = "claimlens"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 
 [package.dev-dependencies]
 dev = [
@@ -101,6 +118,21 @@ dev = [
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "ruff", specifier = ">=0.17.6" },
 ]
+
+[[package]]
+name = "claimlens-common"
+version = "0.1.0"
+source = { editable = "libs/claimlens_common" }
+
+[[package]]
+name = "claimlens-providers"
+version = "0.1.0"
+source = { editable = "libs/claimlens_providers" }
+
+[[package]]
+name = "claims-api"
+version = "0.1.0"
+source = { editable = "services/claims_api" }
 
 [[package]]
 name = "colorama"
@@ -137,6 +169,11 @@ sdist = { url = "https://files.pythonhosted.org/packages/53/35/d70c0006c7cee6599
 wheels = [
     { url = "https://files.pythonhosted.org/packages/fa/70/fffc9613501877c0a10a1ef73a165e6ded3e53f6e7502227fef56d973933/identify-2.6.20-py2.py3-none-any.whl", hash = "sha256:6a16b69b93187244e0548cbfd25b3e4a6f9a7a2ad784625c3bec2b8d27b81aaa", size = 99506, upload-time = "2026-09-26T20:29:06.054Z" },
 ]
+
+[[package]]
+name = "ingestion"
+version = "0.1.0"
+source = { editable = "services/ingestion" }
 
 [[package]]
 name = "iniconfig"
@@ -250,6 +287,16 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/c4/d7/f563218dc47a38f06e3504ae7f67cab188d484848cec50a363a527050a17/librt-0.17.0-cp315-cp315t-win_amd64.whl", hash = "sha256:9c67ede964192c970426aa09d6a7ccfb6a5e41b75462309d93547c6a11e15b10", size = 140448, upload-time = "2026-11-19T14:10:47.136Z" },
     { url = "https://files.pythonhosted.org/packages/7b/75/c3d79629d6894242ffbb70b34d48006f6a5c25127958748aba71d19ce6fa/librt-0.17.0-cp315-cp315t-win_arm64.whl", hash = "sha256:bdc73adb6376765fa8955ba936ed297277c814395eac82e862c621ff3b354602", size = 128548, upload-time = "2026-11-19T14:10:48.224Z" },
 ]
+
+[[package]]
+name = "metering"
+version = "0.1.0"
+source = { editable = "services/metering" }
+
+[[package]]
+name = "ml-scoring"
+version = "0.1.0"
+source = { editable = "services/ml_scoring" }
 
 [[package]]
 name = "mypy"
