@@ -24,23 +24,29 @@ package = false          # the root is a container, not an installable package
 members = ["services/*", "libs/*"]
 
 [tool.ruff]
-target-version = "py312"
 line-length = 100
+target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B"]
+select = ["E", "F", "I", "UP", "B", "S"]   # S = security checks (bandit rules)
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101"]                    # allow assert in tests
 
 [tool.mypy]
 python_version = "3.12"
 strict = true
-warn_return_any = true
-warn_unused_configs = true
+explicit_package_bases = true
+mypy_path = [
+    "libs/claimlens_common/src",
+    "libs/claimlens_providers/src",
+    "services/claims_api/src",
+    "services/ingestion/src",
+    "services/agent/src",
+    "services/ml_scoring/src",
+    "services/metering/src",
+]
 
 [tool.pytest.ini_options]
-testpaths = [
-    "services/claims_api/tests",
-    "services/ingestion/tests",
-    "services/agent/tests",
-    "services/ml_scoring/tests",
-    "services/metering/tests",
-]
+testpaths = ["services", "libs"]
+addopts = "--import-mode=importlib"        # lets several packages each have a test_health.py
